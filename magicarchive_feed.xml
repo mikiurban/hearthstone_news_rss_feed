@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Magic Archive</title>
+    <description>Archive of all Magic: The Gathering articles</description>
+    <link>https://magic.wizards.com/en/news/archive</link>
+    <lastBuildDate>Dec 21, 2026</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://mikiurban.github.io/hearthstone_news_rss_feed/magicarchive_feed.xml" />
+    <item>
+      <title>Arena Direct: Arena Powered Cube Draft, December 25–27</title>
+      <description>Play MTG Arena and win physical Magic: The Gathering cards in Arena Direct events!</description>
+      <pubDate>Dec 21, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/mtg-arena/arena-direct</link>
+      <guid>https://magic.wizards.com/en/news/mtg-arena/arena-direct</guid>
+    </item>
+    <item>
+      <title>MTG Arena Announcements – December 14, 2026</title>
+      <description>Catch up with the latest info and events on MTG Arena.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</link>
+      <guid>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</guid>
+    </item>
+    <item>
+      <title>The 2026 Magic: The Gathering Holiday Promo Card</title>
+      <description>Thank you to the stores, employees, partners, and friends who make the gathering truly magical.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card</link>
+      <guid>https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card</guid>
+    </item>
+    <item>
+      <title>Secret Lair Announces: Doomsdrop</title>
+      <description>Doctor Victor von Doom, ruler of Latveria, sorcerer of great renown, and greatest opposition to the dastardly Reed Richards, headlines Doomsdrop, arriving December 16, 2026!</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop</link>
+      <guid>https://magic.wizards.com/en/news/announcements/secret-lair-announces-doomsdrop</guid>
+    </item>
+    <item>
+      <title>Commander Brackets Beta Update – December 14, 2026</title>
+      <description>The Commander Format Panel announces new list updates and categories for Game Changers, updates to brackets, and the plan for regular check-ins in 2027.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026</link>
+      <guid>https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026</guid>
+    </item>
+    <item>
+      <title>Commander Banned and Restricted Announcement – December 14, 2026</title>
+      <description>Announcing changes to the Commander format effective December 14, 2026.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026</link>
+      <guid>https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026</guid>
+    </item>
+    <item>
+      <title>State of Design 2026, Part 2</title>
+      <description>Where has Magic gone this past year, how did fans react, and what does it mean for the future? Mark Rosewater concludes "State of Design 2026" in part two of his annual series.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/making-magic/state-of-design-2026-part-2</link>
+      <guid>https://magic.wizards.com/en/news/making-magic/state-of-design-2026-part-2</guid>
+    </item>
+    <item>
+      <title>Premier Play in 2027: Introducing Arena Pro Tour Qualifiers and More</title>
+      <description>Get the 2027 MTG Arena Premier Play plan: new Arena Pro Tour Qualifiers, six Arena Limited Championship Qualifiers, and three Arena Championships.</description>
+      <pubDate>Dec 11, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/mtg-arena/premier-play-2027</link>
+      <guid>https://magic.wizards.com/en/news/mtg-arena/premier-play-2027</guid>
+    </item>
+  </channel>
+</rss>
