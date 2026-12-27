@@ -25,6 +25,14 @@ magicstory_data = {
     "site_description": "Stories from the world of Magic: The Gathering"
 }
 
+magicarchive_data = {
+    "html_source": "https://magic.wizards.com/en/news/archive",
+    "output_file": "magicarchive_feed.xml",
+    "site_title": "Magic Archive",
+    "site_link": "https://magic.wizards.com/en/news/archive",
+    "site_description": "Archive of all Magic: The Gathering articles"
+}
+
 mtgo_data = {
     "html_source": "https://www.mtgo.com/archive",
     "output_file": "mtgo_com_feed.xml",
@@ -74,8 +82,8 @@ def fetch_hearthstone_data():
         "items": items
     }
 
-def fetch_magic_story_data():
-    with urllib.request.urlopen(magicstory_data["html_source"]) as response:
+def fetch_magic_story_data(source_data):
+    with urllib.request.urlopen(source_data["html_source"]) as response:
         html_body = response.read()
 
     doc = lxml_html.fromstring(html_body)
@@ -102,11 +110,11 @@ def fetch_magic_story_data():
             build_date = pub_date
 
     return {
-        "title": magicstory_data["site_title"],
-        "description": magicstory_data["site_description"],
-        "link": magicstory_data["site_link"],
+        "title": source_data["site_title"],
+        "description": source_data["site_description"],
+        "link": source_data["site_link"],
         "last_build_date": build_date,
-        "output_file": magicstory_data["output_file"],
+        "output_file": source_data["output_file"],
         "items": items
     }
 
@@ -185,7 +193,9 @@ def generate_rss(data):
 if __name__ == "__main__":
     data = fetch_hearthstone_data()
     generate_rss(data)
-    data = fetch_magic_story_data()
+    data = fetch_magic_story_data(magicstory_data)
+    generate_rss(data)
+    data = fetch_magic_story_data(magicarchive_data)
     generate_rss(data)
     data = fetch_mtgo_data()
     generate_rss(data)
