@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Magic Online</title>
+    <description>Stories from the Magic: The Gathering Online game</description>
+    <link>https://www.mtgo.com/archive</link>
+    <lastBuildDate>Tue, 22 Dec 2026 16:00:00 +0000</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://mikiurban.github.io/hearthstone_news_rss_feed/mtgo_com_feed.xml" />
+    <item>
+      <title>Magic Online Weekly Announcements, December 22, 2026</title>
+      <description>Every week, we round up all the biggest Magic Online news for the Weekly Announcements Blog.</description>
+      <pubDate>Tue, 22 Dec 2026 16:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/mtgo122226</link>
+      <guid>https://www.mtgo.com/news/mtgo122226</guid>
+    </item>
+    <item>
+      <title>Magic Online Weekly Announcements, December 15, 2026</title>
+      <description>Every week, we round up all the biggest Magic Online news for the Weekly Announcements Blog.</description>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/mtgo121526</link>
+      <guid>https://www.mtgo.com/news/mtgo121526</guid>
+    </item>
+    <item>
+      <title>Magic Online Weekly Announcements, December 8, 2026</title>
+      <description>Every week, we round up all the biggest Magic Online news for the Weekly Announcements Blog.</description>
+      <pubDate>Tue, 08 Dec 2026 16:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/mtgo120826</link>
+      <guid>https://www.mtgo.com/news/mtgo120826</guid>
+    </item>
+    <item>
+      <title>Magic Online Vintage Cube | Star Trek™ Update</title>
+      <description>Star Trek™ has entered the Magic Online Vintage Cube!</description>
+      <pubDate>Thu, 03 Dec 2026 19:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/trk-vintage-cube-update</link>
+      <guid>https://www.mtgo.com/news/trk-vintage-cube-update</guid>
+    </item>
+    <item>
+      <title>Holidays 2026 on Magic Online</title>
+      <description>All-Access, Vintage Cube, the new Holiday Cup, Week of Super Q's, and more - here's all the details!</description>
+      <pubDate>Wed, 02 Dec 2026 17:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/mtgo120226</link>
+      <guid>https://www.mtgo.com/news/mtgo120226</guid>
+    </item>
+    <item>
+      <title>Magic Online Weekly Announcements, December 01, 2026</title>
+      <description>Every week, we round up all the biggest Magic Online news for the Weekly Announcements Blog.</description>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 +0000</pubDate>
+      <link>https://www.mtgo.com/news/mtgo120126</link>
+      <guid>https://www.mtgo.com/news/mtgo120126</guid>
+    </item>
+  </channel>
+</rss>
