@@ -15,21 +15,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-
-      - name: Cache RSS Feed Data
-        uses: actions/cache@v5
-        with:
-          path: feed_cache.json
-          key: rss-cache-${{ hashFiles('config.py') }}-${{ github.run_id }}
-          restore-keys: |
-            rss-cache-${{ hashFiles('config.py') }}-
-            rss-cache-
 
       - name: Generate HTML
         run: |
