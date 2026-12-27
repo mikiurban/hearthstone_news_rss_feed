@@ -1,0 +1,48 @@
+name: Update RSS HTML
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache RSS Feed Data
+        uses: actions/cache@v5
+        with:
+          path: feed_cache.json
+          key: rss-cache-${{ hashFiles('config.py') }}-${{ github.run_id }}
+          restore-keys: |
+            rss-cache-${{ hashFiles('config.py') }}-
+            rss-cache-
+
+      - name: Generate HTML
+        run: |
+          python json_to_rss.py
+
+      - name: Commit updated docs
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+          git add feed.xml
+
+          git diff --quiet && git diff --staged --quiet || (
+            git commit -m "Auto update RSS"
+            git push
+          )
