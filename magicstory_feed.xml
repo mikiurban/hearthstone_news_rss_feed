@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Magic Story</title>
+    <description>Stories from the world of Magic: The Gathering</description>
+    <link>https://magic.wizards.com/en/news/magic-story</link>
+    <lastBuildDate>Nov 13, 2026</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://mikiurban.github.io/hearthstone_news_rss_feed/magicstory_feed.xml" />
+    <item>
+      <title>Planeswalker's Guide to Nauctis: The Sunken Realm</title>
+      <description>Explore Nauctis, a plane of endless ocean, from the merfolk of the Grand Marine to the desolators rising from the Abyss. You can follow the story of Nauctis: The Sunken Realm when the first episode arrives on January 4, 2027.</description>
+      <pubDate>Nov 13, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-nauctis-the-sunken-realm</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/planeswalkers-guide-to-nauctis-the-sunken-realm</guid>
+    </item>
+    <item>
+      <title>The Legends of Reality Fracture</title>
+      <description>Discover the many new and returning legends, along with their out-of-this-Multiverse echoed pairs, right here. Check back in throughout Reality Fracture preview season for even more.</description>
+      <pubDate>Oct 12, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/the-legends-of-reality-fracture</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/the-legends-of-reality-fracture</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 10: Happy Birthday</title>
+      <description>The Echoverse collapses.</description>
+      <pubDate>Sep 10, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-10-happy-birthday</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-10-happy-birthday</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 9: Unafraid</title>
+      <description>Ajani, Chandra, Vraska, and Garruk face off against their doubles.</description>
+      <pubDate>Sep 10, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-9-unafraid</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-9-unafraid</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 8: Keep Your Lids Open</title>
+      <description>Vraska finds the final three aberrations. The Theorist plunges forward with his plan to merge the Multiverses.</description>
+      <pubDate>Sep 9, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-8-keep-your-lids-open</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-8-keep-your-lids-open</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 7: Pick Up the Pieces</title>
+      <description>A prison break, and a break with reality.</description>
+      <pubDate>Sep 8, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-7-pick-up-the-pieces</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-7-pick-up-the-pieces</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 6: The Man Who Kills His Own Ambition</title>
+      <description>Tam learns what will become of her friends if the Theorist succeeds; Vraska learns what will become of Jace if they stop him.</description>
+      <pubDate>Sep 7, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-6-the-man-who-kills-his-own-ambition</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-6-the-man-who-kills-his-own-ambition</guid>
+    </item>
+    <item>
+      <title>Reality Fracture | Episode 5: I Don't Need to Convince You</title>
+      <description>The Theorist defeats his former allies, again and again and again.</description>
+      <pubDate>Sep 4, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-5-i-dont-need-to-convince-you</link>
+      <guid>https://magic.wizards.com/en/news/magic-story/reality-fracture-episode-5-i-dont-need-to-convince-you</guid>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Playhearthstone.com news</title>
+    <description>Fan-curated rss of official news releases</description>
+    <link>https://playhearthstone.com/en-us/news</link>
+    <lastBuildDate>Fri, 18 Dec 2026 17:55:00 +0000</lastBuildDate>
+    <atom:link rel="self" type="application/rss+xml" href="https://mikiurban.github.io/hearthstone_news_rss_feed/playhearthstone_feed.xml" />
+    <item>
+      <title>Get Ready for Hearthstone Esports in 2027!</title>
+      <description>Hearthstone Esports returns in 2027 with bigger Masters Tours, a simpler path to qualification, and a four-day World Championship to cap off the year. </description>
+      <pubDate>Fri, 18 Dec 2026 19:35:50 +0000</pubDate>
+      <link>https://playhearthstone.com/en-us/blog/24317871</link>
+      <guid>https://playhearthstone.com/en-us/blog/24317871</guid>
+      <enclosure url="https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/l3/L3VLR76CI7GW1797455274760.jpg" length="100634" type="image/jpeg" />
+    </item>
+    <item>
+      <title>37.2.2 Patch Notes</title>
+      <description>Check out the latest round of balance changes for Hearthstone, Arena, and Battlegrounds. </description>
+      <pubDate>Thu, 10 Dec 2026 16:58:27 +0000</pubDate>
+      <link>https://playhearthstone.com/en-us/blog/24323167</link>
+      <guid>https://playhearthstone.com/en-us/blog/24323167</guid>
+      <enclosure url="https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/9g/9GHIBG0T1AF71796772858412.png" length="921549" type="image/png" />
+    </item>
+    <item>
+      <title>Patch 37.2 Is Now Live: Battlegrounds Season 15, New Event, and More!</title>
+      <description>Battlegrounds Season 15 has arrived, along with a new event, free rewards, and more! </description>
+      <pubDate>Fri, 04 Dec 2026 19:41:53 +0000</pubDate>
+      <link>https://playhearthstone.com/en-us/blog/24315645</link>
+      <guid>https://playhearthstone.com/en-us/blog/24315645</guid>
+      <enclosure url="https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/5s/5S0180QPM4D21795207346043.jpg" length="179121" type="image/jpeg" />
+    </item>
+    <item>
+      <title>An Early Look at Patch 37.2: Battlegrounds Season 15, 2v2 Tavern Brawl, and More</title>
+      <description>Get the full details on the new season of Battlegrounds, 2v2 Tavern Brawl, upcoming free event cards, and more. </description>
+      <pubDate>Mon, 23 Nov 2026 19:41:13 +0000</pubDate>
+      <link>https://playhearthstone.com/en-us/blog/24316976</link>
+      <guid>https://playhearthstone.com/en-us/blog/24316976</guid>
+      <enclosure url="https://bnetcmsus-a.akamaihd.net/cms/blog_thumbnail/l1/L1ZR9JEBHXS21794435163200.jpg" length="108539" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>
