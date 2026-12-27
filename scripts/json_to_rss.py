@@ -5,67 +5,112 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 
 # Configuration
-JSON_SOURCE = "https://hearthstone.blizzard.com/en-us/api/blog/articleList/?page=1&pageSize=24"
-OUTPUT_FILE = "feed.xml"
+
 RSS_SOURCE_LINK = "https://mikiurban.github.io/hearthstone_news_rss_feed/"
-SITE_TITLE = "PlayHearthstone.com News"
-SITE_LINK = "https://playhearthstone.com/en-us/news"
-SITE_DESCRIPTION = "Fan-curated RSS of official news releases"
 
-def fetch_data():
-    if JSON_SOURCE.startswith("http"):
-        with urllib.request.urlopen(JSON_SOURCE) as response:
-            return json.loads(response.read().decode())
+hearthstone_data = {
+    "json_source": "https://hearthstone.blizzard.com/en-us/api/blog/articlelist/?page=1&pagesize=24",
+    "output_file": "playhearthstone_feed.xml",
+    "site_title": "Playhearthstone.com news",
+    "site_link": "https://playhearthstone.com/en-us/news",
+    "site_description": "Fan-curated rss of official news releases"
+}
+
+magicstory_data = {
+    "html_source": "https://magic.wizards.com/en/news/magic-story",
+    "output_file": "magicstory_feed.xml",
+    "site_title": "Magic Story articles",
+    "site_link": "https://magic.wizards.com/en/news/magic-story",
+    "site_description": "Fan-curated rss of official stories"
+}
+
+
+def fetch_hearthstone_data():
+    json_source = hearthstone_data["json_source"]
+    if json_source.startswith("http"):
+        with urllib.request.urlopen(json_source) as response:
+            articles = json.loads(response.read().decode())
     else:
-        with open(JSON_SOURCE, "r", encoding="utf-8") as f:
-            return json.load(f)
+        with open(json_source, "r", encoding="utf-8") as f:
+            articles = json.load(f)
 
-def generate_rss(data):
-    if data:
-        build_date = datetime.fromtimestamp(data[0]["publish"] / 1000, tz=timezone.utc)
+    if articles:
+        build_date = datetime.fromtimestamp(articles[0]["publish"] / 1000, tz=timezone.utc)
     else:
         build_date = datetime.now(timezone.utc) - timedelta(days=7)
 
+    items = []
+    for article in articles:
+        pub_date = datetime.fromisoformat(
+            article["publish_details"]["time"].replace("Z", "+00:00")
+        )
+        link = article.get("defaultUrl", hearthstone_data["site_link"])
+        items.append({
+            "title": article.get("title", "No Title"),
+            "link": link,
+            "description": article.get("summary", ""),
+            "guid": link,
+            "pub_date": format_datetime(pub_date),
+            "image_url": article["thumbnail"]["url"],
+            "image_mimeType": article["thumbnail"]["mimeType"],
+            "image_size": str(article["thumbnail"]["size"])
+        })
+
+    return {
+        "title": hearthstone_data["site_title"],
+        "description": hearthstone_data["site_description"],
+        "link": hearthstone_data["site_link"],
+        "last_build_date": format_datetime(build_date),
+        "output_file": hearthstone_data["output_file"],
+        "items": items
+    }
+
+def fetch_magic_story_data():
+    build_date = None
+    items = []
+    return {
+        "title": magicstory_data["site_title"],
+        "description": magicstory_data["site_description"],
+        "link": magicstory_data["site_link"],
+        "last_build_date": format_datetime(build_date),
+        "output_file": magicstory_data["output_file"],
+        "items": items
+    }
+
+def generate_rss(data):
     rss = ET.Element("rss", attrib={"version": "2.0", "xmlns:atom": "http://www.w3.org/2005/Atom"})
     channel = ET.SubElement(rss, "channel")
+    filename = data["output_file"]
 
-    ET.SubElement(channel, "title").text = SITE_TITLE
-    ET.SubElement(channel, "description").text = SITE_DESCRIPTION
-    ET.SubElement(channel, "link").text = SITE_LINK
-    ET.SubElement(channel, "lastBuildDate").text = format_datetime(build_date)
+    ET.SubElement(channel, "title").text = data["title"]
+    ET.SubElement(channel, "description").text = data["description"]
+    ET.SubElement(channel, "link").text = data["link"]
+    ET.SubElement(channel, "lastBuildDate").text = data["last_build_date"]
 
     # Atom self-link (recommended for RSS validity)
     ET.SubElement(channel, "atom:link", {
         "rel": "self",
         "type": "application/rss+xml",
-        "href": f"{RSS_SOURCE_LINK}{OUTPUT_FILE}"
+        "href": f"{RSS_SOURCE_LINK}{filename}"
     })
 
-    for entry in data:
+    for entry in data["items"]:
         item = ET.SubElement(channel, "item")
-        # Map these keys to match your specific JSON structure
-        ET.SubElement(item, "title").text = entry.get("title", "No Title")
-        ET.SubElement(item, "description").text = entry.get("summary", "")       
-
-        dt = datetime.fromisoformat(entry["publish_details"]["time"].replace("Z", "+00:00"))
-        ET.SubElement(item, "pubDate").text = format_datetime(dt)
-
-        ET.SubElement(item, "link").text = entry.get("defaultUrl", SITE_LINK)
-        ET.SubElement(item, "guid").text = entry.get("defaultUrl", SITE_LINK)
-
-        image_url = entry["thumbnail"]["url"]
-        image_size = str(entry["thumbnail"]["size"])
-        image_mimeType = entry["thumbnail"]["mimeType"]
-        enclosure = ET.SubElement(item, "enclosure", {
-            "url": image_url,
-            "length": image_size,
-            "type": image_mimeType
+        ET.SubElement(item, "title").text = entry["title"]
+        ET.SubElement(item, "description").text = entry["description"]
+        ET.SubElement(item, "pubDate").text = entry["pub_date"]
+        ET.SubElement(item, "link").text = entry["link"]
+        ET.SubElement(item, "guid").text = entry["guid"]
+        ET.SubElement(item, "enclosure", {
+            "url": entry["image_url"],
+            "length": entry["image_size"],
+            "type": entry["image_mimeType"]
         })
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
-    tree.write(OUTPUT_FILE, encoding="utf-8", xml_declaration=True)
+    tree.write(filename, encoding="utf-8", xml_declaration=True)
 
 if __name__ == "__main__":
-    data = fetch_data()   
+    data = fetch_hearthstone_data()
     generate_rss(data)
