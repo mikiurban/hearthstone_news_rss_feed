@@ -39,6 +39,7 @@ jobs:
 
           git add playhearthstone_feed.xml
           git add magicstory_feed.xml
+          git add mtgo_com_feed.xml
 
           git diff --quiet && git diff --staged --quiet || (
             git commit -m "Auto update RSS"

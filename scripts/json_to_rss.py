@@ -25,6 +25,14 @@ magicstory_data = {
     "site_description": "Stories from the world of Magic: The Gathering"
 }
 
+mtgo_data = {
+    "html_source": "https://www.mtgo.com/archive",
+    "output_file": "mtgo_com_feed.xml",
+    "site_title": "Magic Online",
+    "site_link": "https://www.mtgo.com/archive",
+    "site_description": "Stories from the Magic: The Gathering Online game"
+}
+
 
 def fetch_hearthstone_data():
     json_source = hearthstone_data["json_source"]
@@ -102,6 +110,43 @@ def fetch_magic_story_data():
         "items": items
     }
 
+def fetch_mtgo_data():
+    with urllib.request.urlopen(mtgo_data["html_source"]) as response:
+        html_body = response.read().decode("utf-8")
+
+    # The archive page renders its article list in JavaScript from an embedded JSON array
+    marker = "window.MTGO.Archive.articles = "
+    start = html_body.index(marker) + len(marker)
+    articles, _ = json.JSONDecoder().raw_decode(html_body, start)
+
+    items = []
+    build_date = None
+    for article in articles:
+        link = "https://www.mtgo.com/news/" + article["pageName"]
+        pub_date = format_datetime(
+            datetime.fromtimestamp(int(article["start_date_epoch"]), tz=timezone.utc)
+        )
+        summary_doc = lxml_html.fragment_fromstring(article["summary"], create_parent="div")
+
+        items.append({
+            "title": article["title"].strip(),
+            "link": link,
+            "description": summary_doc.text_content().strip(),
+            "guid": link,
+            "pub_date": pub_date
+        })
+        if build_date is None:
+            build_date = pub_date
+
+    return {
+        "title": mtgo_data["site_title"],
+        "description": mtgo_data["site_description"],
+        "link": mtgo_data["site_link"],
+        "last_build_date": build_date,
+        "output_file": mtgo_data["output_file"],
+        "items": items
+    }
+
 def generate_rss(data):
     rss = ET.Element("rss", attrib={"version": "2.0", "xmlns:atom": "http://www.w3.org/2005/Atom"})
     channel = ET.SubElement(rss, "channel")
@@ -141,4 +186,6 @@ if __name__ == "__main__":
     data = fetch_hearthstone_data()
     generate_rss(data)
     data = fetch_magic_story_data()
+    generate_rss(data)
+    data = fetch_mtgo_data()
     generate_rss(data)
