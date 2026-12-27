@@ -3,6 +3,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
+from lxml import html as lxml_html
 
 # Configuration
 
@@ -19,9 +20,9 @@ hearthstone_data = {
 magicstory_data = {
     "html_source": "https://magic.wizards.com/en/news/magic-story",
     "output_file": "magicstory_feed.xml",
-    "site_title": "Magic Story articles",
+    "site_title": "Magic Story",
     "site_link": "https://magic.wizards.com/en/news/magic-story",
-    "site_description": "Fan-curated rss of official stories"
+    "site_description": "Stories from the world of Magic: The Gathering"
 }
 
 
@@ -66,13 +67,37 @@ def fetch_hearthstone_data():
     }
 
 def fetch_magic_story_data():
-    build_date = None
+    with urllib.request.urlopen(magicstory_data["html_source"]) as response:
+        html_body = response.read()
+
+    doc = lxml_html.fromstring(html_body)
     items = []
+    build_date = None
+    for article in doc.cssselect("article"):
+        heading = article.cssselect("h3")[0]
+        link = heading.getparent().get("href")
+        full_link = "https://magic.wizards.com" + link
+
+        with urllib.request.urlopen(full_link) as response:
+            article_html = response.read()
+        article_doc = lxml_html.fromstring(article_html)
+        pub_date = article_doc.cssselect("time")[0].text_content()
+
+        items.append({
+            "title": heading.text_content(),
+            "link": full_link,
+            "description": article.cssselect("p")[0].text_content(),
+            "guid": full_link,
+            "pub_date": pub_date
+        })
+        if build_date is None:
+            build_date = pub_date
+
     return {
         "title": magicstory_data["site_title"],
         "description": magicstory_data["site_description"],
         "link": magicstory_data["site_link"],
-        "last_build_date": format_datetime(build_date),
+        "last_build_date": build_date,
         "output_file": magicstory_data["output_file"],
         "items": items
     }
@@ -101,11 +126,12 @@ def generate_rss(data):
         ET.SubElement(item, "pubDate").text = entry["pub_date"]
         ET.SubElement(item, "link").text = entry["link"]
         ET.SubElement(item, "guid").text = entry["guid"]
-        ET.SubElement(item, "enclosure", {
-            "url": entry["image_url"],
-            "length": entry["image_size"],
-            "type": entry["image_mimeType"]
-        })
+        if {"image_url", "image_size", "image_mimeType"}.issubset(entry):
+            ET.SubElement(item, "enclosure", {
+                "url": entry["image_url"],
+                "length": entry["image_size"],
+                "type": entry["image_mimeType"]
+            })
 
     tree = ET.ElementTree(rss)
     ET.indent(tree, space="  ", level=0)
@@ -113,4 +139,6 @@ def generate_rss(data):
 
 if __name__ == "__main__":
     data = fetch_hearthstone_data()
+    generate_rss(data)
+    data = fetch_magic_story_data()
     generate_rss(data)
