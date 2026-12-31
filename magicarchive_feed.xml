@@ -4,8 +4,15 @@
     <title>Magic Archive</title>
     <description>Archive of all Magic: The Gathering articles</description>
     <link>https://magic.wizards.com/en/news/archive</link>
-    <lastBuildDate>Dec 28, 2026</lastBuildDate>
+    <lastBuildDate>Dec 31, 2026</lastBuildDate>
     <atom:link rel="self" type="application/rss+xml" href="https://mikiurban.github.io/hearthstone_news_rss_feed/magicarchive_feed.xml" />
+    <item>
+      <title>MTG Arena Ranked Season Details</title>
+      <description>Play ranked MTG Arena events to earn prizes, card styles, and build your rank toward an invitation to the Qualifier Weekend event.</description>
+      <pubDate>Dec 31, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/mtg-arena/ranked-season</link>
+      <guid>https://magic.wizards.com/en/news/mtg-arena/ranked-season</guid>
+    </item>
     <item>
       <title>Arena Direct for Magic: The Gathering® | Avatar: The Last Airbender™, January 5–10</title>
       <description>Play MTG Arena and win physical Magic: The Gathering cards in Arena Direct events!</description>
@@ -14,18 +21,18 @@
       <guid>https://magic.wizards.com/en/news/mtg-arena/arena-direct</guid>
     </item>
     <item>
-      <title>MTG Arena Announcements – December 14, 2026</title>
-      <description>Catch up with the latest info and events on MTG Arena.</description>
-      <pubDate>Dec 14, 2026</pubDate>
-      <link>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</link>
-      <guid>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</guid>
-    </item>
-    <item>
       <title>The 2026 Magic: The Gathering Holiday Promo Card</title>
       <description>Thank you to the stores, employees, partners, and friends who make the gathering truly magical.</description>
       <pubDate>Dec 14, 2026</pubDate>
       <link>https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card</link>
       <guid>https://magic.wizards.com/en/news/announcements/the-2026-magic-the-gathering-holiday-promo-card</guid>
+    </item>
+    <item>
+      <title>MTG Arena Announcements – December 14, 2026</title>
+      <description>Catch up with the latest info and events on MTG Arena.</description>
+      <pubDate>Dec 14, 2026</pubDate>
+      <link>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</link>
+      <guid>https://magic.wizards.com/en/news/mtg-arena/announcements-december-14-2026</guid>
     </item>
     <item>
       <title>Secret Lair Announces: Doomsdrop</title>
@@ -54,13 +61,6 @@
       <pubDate>Dec 14, 2026</pubDate>
       <link>https://magic.wizards.com/en/news/making-magic/state-of-design-2026-part-2</link>
       <guid>https://magic.wizards.com/en/news/making-magic/state-of-design-2026-part-2</guid>
-    </item>
-    <item>
-      <title>Premier Play in 2027: Introducing Arena Pro Tour Qualifiers and More</title>
-      <description>Get the 2027 MTG Arena Premier Play plan: new Arena Pro Tour Qualifiers, six Arena Limited Championship Qualifiers, and three Arena Championships.</description>
-      <pubDate>Dec 11, 2026</pubDate>
-      <link>https://magic.wizards.com/en/news/mtg-arena/premier-play-2027</link>
-      <guid>https://magic.wizards.com/en/news/mtg-arena/premier-play-2027</guid>
     </item>
   </channel>
 </rss>
